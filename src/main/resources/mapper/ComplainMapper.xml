@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cqupt.mapper.ComplainMapper">
+
+    <parameterMap id="Complain" type="com.cqupt.entity.Complain"/>
+
+    <select id="findAll" resultType="Complain">
+        select * from complain
+    </select>
+
+    <select id="findName" resultType="Complain" parameterType="List">
+        select * from complain where company = #{company[0]}
+    </select>
+
+    <insert id="insert" parameterMap="Complain">
+        insert into complain (company,content,time,uId)
+        values (#{company},#{content},#{time},#{uid})
+    </insert>
+
+    <delete id="deleteByPrimaryKey" parameterType="Integer">
+        delete from complain where Id = #{id}
+    </delete>
+
+
+</mapper>

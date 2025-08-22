@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cqupt.mapper.EmpBrMapper">
+
+    <parameterMap id="EmpBr" type="com.cqupt.entity.EmpBr"/>
+
+    <select id="findAll" resultType="EmpBr">
+        select * from empbr
+    </select>
+
+    <select id="findCompany" parameterType="String" resultType="String">
+        select (company) from empbr where eName = #{name}
+    </select>
+
+    <select id="findByPrimaryKey" parameterType="Integer" resultType="EmpBr">
+        select * from empbr where eId = #{eId}
+    </select>
+
+    <select id="findClass" parameterType="Integer" resultType="EmpBr">
+        select * from empbr where classification = #{classification}
+    </select>
+
+    <select id="findName" parameterType="String" resultType="EmpBr">
+        select * from empbr
+        <if test="name != null and name != ''">
+            where profession Like CONCAT('%', #{name}, '%')
+        </if>
+    </select>
+
+    <insert id="insert" parameterMap="EmpBr">
+        insert into empbr (eName,company,zone,startDate,endDate,people,jobDescribe,money,classification,profession)
+        values (#{eName},#{company},#{zone},#{startDate},#{endDate},#{people},#{jobDescribe},#{money},#{classification},#{profession})
+    </insert>
+
+    <delete id="deleteName" parameterType="String">
+        delete from empbr where eName = #{name}
+    </delete>
+
+    <update id="update" parameterMap="EmpBr">
+        UPDATE
+        empbr
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="eName != null and eName != ''">
+                eName = #{eName},
+            </if>
+            <if test="company != null and company != ''">
+                company = #{company},
+            </if>
+            <if test="zone != null and zone != ''">
+                zone = #{zone},
+            </if>
+            <if test="startDate != null and startDate != ''">
+                startDate = #{startDate},
+            </if>
+            <if test="endDate != null and endDate != ''">
+                endDate = #{endDate},
+            </if>
+            <if test="people != null and people != ''">
+                people = #{people},
+            </if>
+            <if test="jobDescribe != null and jobDescribe != ''">
+                jobDescribe = #{jobDescribe},
+            </if>
+            <if test="money != null and money != ''">
+                money = #{money},
+            </if>
+            <if test="classification != null and classification != ''">
+                classification = #{classification},
+            </if>
+            <if test="profession != null and profession != ''">
+                profession = #{profession}
+            </if>
+        </trim>
+        WHERE eId = #{eId}
+    </update>
+</mapper>

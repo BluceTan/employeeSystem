@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cqupt.mapper.CommentMapper">
+
+    <parameterMap id="Comment" type="com.cqupt.entity.Comment"/>
+
+    <select id="findAll" resultType="Comment">
+        select * from comment
+    </select>
+
+    <select id="find" parameterType="Integer" resultType="Comment">
+        select * from comment where eId = #{eId}
+    </select>
+
+    <insert id="insert" parameterMap="Comment">
+        insert into comment (content,likeCount,uId,account,commentTime,eId)
+        values (#{content},#{likeCount},#{uId},#{account},#{commentTime},#{eId})
+    </insert>
+
+    <update id="updateComment" parameterType="Integer">
+        UPDATE
+        comment
+        SET
+        likeCount = likeCount + 1
+        WHERE Id = #{id}
+    </update>
+
+    <delete id="deleteByPrimaryKey" parameterType="Integer">
+        delete from comment where Id = #{id}
+    </delete>
+</mapper>

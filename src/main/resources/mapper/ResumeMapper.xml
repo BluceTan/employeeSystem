@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cqupt.mapper.ResumeMapper">
+
+    <parameterMap id="Resume" type="com.cqupt.entity.Resume"/>
+
+    <select id="findByPrimaryKey" parameterType="Integer" resultType="Resume">
+        select * from resume where sId= #{sId}
+    </select>
+
+    <insert id="insert" parameterMap="Resume">
+        insert into resume  values (#{sId},#{name},#{sex},#{education},#{experience})
+    </insert>
+
+    <update id="update" parameterMap="Resume">
+        UPDATE
+        resume
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="sex != null and sex != ''">
+                sex = #{sex},
+            </if>
+            <if test="education != null and education != ''">
+                education = #{education},
+            </if>
+            <if test="experience != null and experience != ''">
+                experience = #{experience}
+            </if>
+        </trim>
+        WHERE sId = #{sId}
+    </update>
+
+    <delete id="deleteByPrimaryKey" parameterType="Integer">
+        delete from resume where sId = #{id}
+    </delete>
+</mapper>

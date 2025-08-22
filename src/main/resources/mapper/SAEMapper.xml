@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cqupt.mapper.SAEMapper">
+
+    <parameterMap id="SAE" type="com.cqupt.entity.SAE"/>
+
+
+    <insert id="insert" parameterMap="SAE">
+        insert into sae (sId,eId)  values (#{sId},#{eId})
+    </insert>
+
+    <select id="findByPrimaryKey" parameterType="Integer">
+        select * from sae where eId=#{id}
+    </select>
+
+    <update id="updateByPrimaryKey" parameterType="Integer">
+        update sae set pass = 1 where sId = #{id}
+    </update>
+
+    <delete id="deleteByPrimaryKey" parameterType="Integer">
+        delete from sae where sId =#{id}
+    </delete>
+
+</mapper>

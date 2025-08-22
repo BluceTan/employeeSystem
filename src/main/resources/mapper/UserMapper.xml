@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.cqupt.mapper.UserMapper">
+    <resultMap id="BaseResultMap" type="com.cqupt.entity.User">
+        <result column="Id" property="Id"/>
+        <result column="Name" property="Name" />
+        <result column="account" property="account" />
+        <result column="password" property="password" />
+    </resultMap>
+
+    <parameterMap id="User" type="com.cqupt.entity.User"/>
+
+    <insert id="insert" parameterMap="User">
+        insert into ${table} (account,Name,password) values (#{account},#{Name},#{password})
+    </insert>
+
+    <select id="findByUsernameAndPassword" parameterMap="User" resultMap="BaseResultMap">
+        select * from ${table} where account=#{account} and password=#{password}
+    </select>
+
+    <select id="findByEntity" parameterMap="User" resultMap="BaseResultMap">
+        select * from ${table} where account=#{account}
+    </select>
+
+    <select id="findStudentAll" resultMap="BaseResultMap">
+        select * from student
+    </select>
+
+    <select id="findEmployerAll" resultMap="BaseResultMap">
+        select * from employer
+    </select>
+    
+    <delete id="deleteStudent" parameterType="Integer">
+        delete from student where Id = #{id}
+    </delete>
+
+    <delete id="deleteEmployer" parameterType="String">
+        delete from employer where Name = #{name}
+    </delete>
+</mapper>
